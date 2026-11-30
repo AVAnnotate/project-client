@@ -1,0 +1,57 @@
+---
+import { getMapEmbedUrl } from '@utils/map';
+
+interface Props {
+  url?: unknown;
+  title?: unknown;
+}
+
+const { title } = Astro.props;
+const url = getMapEmbedUrl(Astro.props.url);
+const validTitle = typeof title === 'string' && title.trim().length > 0;
+
+// Astro 5 skips attribute escaping for HTTP URLs containing ampersands.
+function escapeHttpAttribute(value: string): string {
+  if (!value.includes('&')) return value;
+  try {
+    const protocol = new URL(value).protocol;
+    if (protocol !== 'http:' && protocol !== 'https:') return value;
+  } catch {
+    return value;
+  }
+  return value.replace(/&/g, '&#38;').replace(/"/g, '&#34;');
+}
+---
+
+{
+  url && validTitle ? (
+    <div class='map-embed'>
+      <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(title)} loading='lazy' />
+      <a href={escapeHttpAttribute(url)} target='_blank' rel='noopener noreferrer'>
+        Open map in a new tab
+      </a>
+    </div>
+  ) : (
+    <p>Map unavailable</p>
+  )
+}
+
+<style>
+  .map-embed {
+    width: 100%;
+    min-width: 0;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+</style>

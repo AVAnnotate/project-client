@@ -1,0 +1,22 @@
+{
+  "project": {
+    "github_org": "example",
+    "title": "Map fixture",
+    "language": "en",
+    "slug": "map-fixture",
+    "creator": "Example",
+    "authors": "Example",
+    "media_player": "avannotate",
+    "auto_populate_home_page": false,
+    "additional_users": [],
+    "tags": { "tagGroups": [], "tags": [] },
+    "created_at": "",
+    "updated_at": ""
+  },
+  "publish": {
+    "publish_pages_app": true,
+    "publish_sha": "",
+    "publish_iso_date": ""
+  },
+  "users": []
+}
