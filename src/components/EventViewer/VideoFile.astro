@@ -6,7 +6,7 @@ import Player from '@components/Player';
 import Annotations from './AnnotationUI/Annotations/index.astro';
 import AnnotationHeader from './AnnotationUI/AnnotationHeader.astro';
 import ConditionalContainer from './ConditionalContainer.astro';
-import { getCaptionSets } from 'src/utils/events';
+import { getCaptionSets, hasAnnotationsForFile } from 'src/utils/events';
 import EventHeader from './EventHeader.astro';
 
 export interface Props {
@@ -37,6 +37,12 @@ const {
 const captionSets = await getCaptionSets(event, file, annotationSets);
 
 const fileObj = event.data.audiovisual_files[file];
+const hasAnnotations = hasAnnotationsForFile(annotationSets, file);
+const showAnnotations = includes.includes('annotations') && hasAnnotations;
+const hasHeader =
+  includes.includes('label') ||
+  (includes.includes('description') && !!event.data.description) ||
+  (!start && !end && Object.keys(event.data.audiovisual_files).length > 1);
 const fileIndex = Object.keys(event.data.audiovisual_files).indexOf(file);
 const title =
   Object.keys(event.data.audiovisual_files).length === 1
@@ -45,13 +51,17 @@ const title =
 ---
 
 <div class='av-file' data-file-id={file} data-player-id={playerId}>
-  <div class='flex flex-col gap-[1px] bg-white'>
-    <EventHeader {...Astro.props} />
+  <div class='flex flex-col bg-gray-100'>
+    <div class={isEmbed ? 'pt-4' : 'p-4'}>
+      <div class={hasHeader ? 'bg-white p-4' : ''}>
+        <EventHeader {...Astro.props} />
+      </div>
+    </div>
     <div class='bg-gray-100'>
       {
         (includes.includes('annotations') || includes.includes('media')) && (
           <div
-            class={`mediaContainer gap-4 ${sticky ? 'sticky top-0' : ''} grid grid-cols-[2fr,1fr] lg:gap-x-4 bg-gray-100`}
+            class={`mediaContainer gap-4 ${sticky ? 'sticky top-0' : ''} grid ${includes.includes('media') && showAnnotations ? 'grid-cols-[2fr,1fr]' : 'grid-cols-1'} lg:gap-x-4 bg-gray-100 ${isEmbed ? '' : 'pb-4'}`}
             data-player-id={playerId}
           >
             {includes.includes('media') && (
@@ -84,12 +94,14 @@ const title =
               </ConditionalContainer>
             )}
             {includes.includes('annotations') && (
-              <div class='pt-4 mr-6'>
-                <AnnotationHeader
-                  playerId={playerId}
-                  annotationSets={annotationSets}
-                  type='Video'
-                />
+              <div class={showAnnotations ? 'pt-4 mr-6' : 'hidden'}>
+                {showAnnotations && (
+                  <AnnotationHeader
+                    playerId={playerId}
+                    annotationSets={annotationSets}
+                    type='Video'
+                  />
+                )}
                 <Annotations
                   playerId={playerId}
                   annotationSets={annotationSets}
