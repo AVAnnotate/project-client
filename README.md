@@ -58,8 +58,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 Custom pages render the admin client's Slate void block
 `{ "type": "map", "url": "...", "title": "...", "description": [{ "type": "paragraph", "children": [{ "text": "..." }] }], "children": [{ "text": "" }] }`.
 The title and Slate rich-text description are optional and appear above the
-map within a light-gray frame, matching embedded audiovisual content. The
-title also labels the iframe; untitled maps use a generic label.
+map within a light-gray frame, with the title in a white panel. The title also
+labels the iframe; untitled maps use a generic label.
 The URL must be a supported HTTPS embed URL for OpenStreetMap, uMap
 (`umap.openstreetmap.fr`), Google Maps/My Maps, or ArcGIS Online. Invalid
 URLs render "Map unavailable". Provider parameters and

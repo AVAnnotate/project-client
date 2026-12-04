@@ -36,6 +36,9 @@ test('builds maps and legacy blocks on custom pages', () => {
     assert.match(frames[3], /title="Map"/);
     assert.match(frames[4], /title="Map"/);
     assert.equal((maps.match(/class="map-embed bg-gray-100 p-4"/g) || []).length, 5);
+    assert.equal((maps.match(/class="bg-white p-4 mb-6"/g) || []).length, 3);
+    assert.equal((maps.match(/class="mb-6"/g) || []).length, 2);
+    assert.match(maps, /class="bg-white p-4 mb-6"[^>]*>\s*<h2[^>]*>Project area<\/h2>\s*<\/div>\s*<div class="mb-6"[^>]*>[\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"/);
     assert.match(maps, /class="map-embed bg-gray-100 p-4"[^>]*>[\s\S]*?<h2[^>]*>Project area<\/h2>[\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"[\s\S]*?Open map in a new tab/);
     assert.match(maps, /<h2[^>]*>Project area<\/h2>[\s\S]*?Explore [\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"/);
     assert.match(maps, /<h2[^>]*>Column map<\/h2>[\s\S]*?<iframe[^>]*title="Column map"/);
