@@ -1,14 +1,19 @@
 ---
 import { getMapEmbedUrl } from '@utils/map';
+import { Node } from 'slate';
+import RichTextExpanding from './RichTextExpanding.astro';
 
 interface Props {
   url?: unknown;
   title?: unknown;
+  description?: Node[] | null;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 const url = getMapEmbedUrl(Astro.props.url);
-const validTitle = typeof title === 'string' && title.trim().length > 0;
+const mapTitle = typeof title === 'string' ? title.trim() : '';
+const descriptionNodes = description ?? [];
+const hasDescription = descriptionNodes.some((node) => Node.string(node).trim().length > 0);
 
 // Astro 5 skips attribute escaping for HTTP URLs containing ampersands.
 function escapeHttpAttribute(value: string): string {
@@ -24,9 +29,11 @@ function escapeHttpAttribute(value: string): string {
 ---
 
 {
-  url && validTitle ? (
+  url ? (
     <div class='map-embed'>
-      <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(title)} loading='lazy' />
+      {mapTitle && <h2 class='font-bold text-[32px]'>{mapTitle}</h2>}
+      {hasDescription && <RichTextExpanding nodes={descriptionNodes} lines={2} />}
+      <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(mapTitle || 'Map')} loading='lazy' />
       <a href={escapeHttpAttribute(url)} target='_blank' rel='noopener noreferrer'>
         Open map in a new tab
       </a>

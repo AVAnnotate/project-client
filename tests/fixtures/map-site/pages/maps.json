@@ -7,7 +7,7 @@
   "updated_by": "",
   "autogenerate": { "enabled": false, "type": "custom", "type_id": null },
   "content": [
-    { "type": "map", "url": "https://www.openstreetmap.org/export/embed.html?bbox=-1%2C50%2C0%2C51&layer=mapnik#map=8/50/0", "title": "Project area", "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.openstreetmap.org/export/embed.html?bbox=-1%2C50%2C0%2C51&layer=mapnik#map=8/50/0", "title": "Project area", "description": [{ "type": "paragraph", "children": [{ "text": "Explore " }, { "text": "places <safely>", "bold": true }] }], "children": [{ "text": "" }] },
     {
       "type": "grid",
       "layout": [1, 1],
@@ -21,7 +21,8 @@
     { "type": "map", "url": "https://www.google.com/maps/place/Paris", "title": "Share link", "children": [{ "text": "" }] },
     { "type": "map", "url": "https://evil.example/maps/embed?pb=abc", "title": "Unsupported", "children": [{ "text": "" }] },
     { "type": "map", "url": "<iframe src=\"https://www.google.com/maps/embed?pb=abc\"></iframe>", "title": "Raw HTML", "children": [{ "text": "" }] },
-    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc", "title": "", "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc", "title": "", "description": [{ "type": "paragraph", "children": [{ "text": "Description only", "italic": true }] }], "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc", "description": [{ "type": "paragraph", "children": [{ "text": "   " }] }], "children": [{ "text": "" }] },
     { "type": "paragraph", "children": [{ "text": "Content after maps" }] }
   ]
 }

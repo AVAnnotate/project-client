@@ -25,7 +25,7 @@ test('builds maps and legacy blocks on custom pages', () => {
 
     const maps = readFileSync(join(site, 'dist/pages/maps/index.html'), 'utf8');
     const frames = [...maps.matchAll(/<iframe\b[^>]*><\/iframe>/g)].map((match) => match[0]);
-    assert.equal(frames.length, 3);
+    assert.equal(frames.length, 5);
     assert.match(frames[0], /title="Project area"/);
     assert.match(frames[0], /loading="lazy"/);
     assert.match(frames[0], /src="https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?bbox=-1%2C50%2C0%2C51&#38;layer=mapnik#map=8\/50\/0"/);
@@ -33,15 +33,21 @@ test('builds maps and legacy blocks on custom pages', () => {
     assert.match(maps, /className="slate-column"[^>]*>[\s\S]*?<iframe[^>]*title="Column map"/);
     assert.match(frames[1], /datalayers=42#6\/1\/2&#38;copy;/);
     assert.match(frames[2], /title="https:\/\/example\.com\/\?a=1&#38;b=&#34;quoted&#34;"/);
+    assert.match(frames[3], /title="Map"/);
+    assert.match(frames[4], /title="Map"/);
+    assert.match(maps, /<h2[^>]*>Project area<\/h2>[\s\S]*?Explore [\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"/);
+    assert.match(maps, /<h2[^>]*>Column map<\/h2>[\s\S]*?<iframe[^>]*title="Column map"/);
+    assert.match(maps, /<em[^>]*>Description only<\/em>[\s\S]*?<iframe[^>]*title="Map"/);
+    assert.equal((maps.match(/class="rte-container"/g) || []).length, 2);
     const links = [...maps.matchAll(/<a\b[^>]*>[\s]*Open map in a new tab[\s]*<\/a>/g)].map((match) => match[0]);
-    assert.equal(links.length, 3);
+    assert.equal(links.length, 5);
     assert.match(links[0], /href="https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?bbox=-1%2C50%2C0%2C51&#38;layer=mapnik#map=8\/50\/0"/);
     assert.match(links[1], /href="https:\/\/umap\.openstreetmap\.fr\/en\/map\/example_123\?scaleControl=false&#38;datalayers=42#6\/1\/2&#38;copy;"/);
     for (const link of links) {
       assert.match(link, /target="_blank"/);
       assert.match(link, /rel="noopener noreferrer"/);
     }
-    assert.equal((maps.match(/Map unavailable/g) || []).length, 5);
+    assert.equal((maps.match(/Map unavailable/g) || []).length, 4);
     assert.match(maps, /Content after maps/);
     assert.match(maps, /Other column/);
 

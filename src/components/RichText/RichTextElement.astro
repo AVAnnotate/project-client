@@ -149,7 +149,7 @@ const getTextSize = (textSize: string) => {
           </div>
         );
       case 'map':
-        return <Map url={element.url} title={element.title} />;
+        return <Map url={element.url} title={element.title} description={element.description} />;
       case 'table-of-contents':
         return (
           <div {...attributes} style={style}>
