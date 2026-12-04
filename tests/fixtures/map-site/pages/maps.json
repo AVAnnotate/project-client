@@ -1,0 +1,28 @@
+{
+  "title": "Maps",
+  "slug": "maps",
+  "created_at": "",
+  "created_by": "",
+  "updated_at": "",
+  "updated_by": "",
+  "autogenerate": { "enabled": false, "type": "custom", "type_id": null },
+  "content": [
+    { "type": "map", "url": "https://www.openstreetmap.org/export/embed.html?bbox=-1%2C50%2C0%2C51&layer=mapnik#map=8/50/0", "title": "Project area", "description": [{ "type": "paragraph", "children": [{ "text": "Explore " }, { "text": "places <safely>", "bold": true }] }], "children": [{ "text": "" }] },
+    {
+      "type": "grid",
+      "layout": [1, 1],
+      "children": [
+        { "type": "column", "children": [{ "type": "map", "url": "https://umap.openstreetmap.fr/en/map/example_123?scaleControl=false&datalayers=42#6/1/2&copy;", "title": "Column map", "children": [{ "text": "" }] }] },
+        { "type": "column", "children": [{ "type": "paragraph", "children": [{ "text": "Other column" }] }] }
+      ]
+    },
+    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc&hl=en", "title": "https://example.com/?a=1&b=\"quoted\"", "children": [{ "text": "" }] },
+    { "type": "map", "url": "not a URL", "title": "Malformed", "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.google.com/maps/place/Paris", "title": "Share link", "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://evil.example/maps/embed?pb=abc", "title": "Unsupported", "children": [{ "text": "" }] },
+    { "type": "map", "url": "<iframe src=\"https://www.google.com/maps/embed?pb=abc\"></iframe>", "title": "Raw HTML", "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc", "title": "", "description": [{ "type": "paragraph", "children": [{ "text": "Description only", "italic": true }] }], "children": [{ "text": "" }] },
+    { "type": "map", "url": "https://www.google.com/maps/embed?pb=abc", "description": [{ "type": "paragraph", "children": [{ "text": "   " }] }], "children": [{ "text": "" }] },
+    { "type": "paragraph", "children": [{ "text": "Content after maps" }] }
+  ]
+}

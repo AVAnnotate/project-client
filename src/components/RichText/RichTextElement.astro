@@ -2,6 +2,7 @@
 import EventComparison from '@components/EventViewer/EventComparison.astro';
 import EventViewer from '@components/EventViewer/index.astro';
 import TableOfContents from '@components/TableOfContents.astro';
+import Map from './Map.astro';
 import { randomUUID } from 'crypto';
 
 const { attributes, element, isHomePage } = Astro.props;
@@ -147,6 +148,8 @@ const getTextSize = (textSize: string) => {
             <slot />
           </div>
         );
+      case 'map':
+        return <Map url={element.url} title={element.title} description={element.description} />;
       case 'table-of-contents':
         return (
           <div {...attributes} style={style}>

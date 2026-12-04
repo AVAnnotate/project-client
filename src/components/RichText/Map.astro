@@ -1,0 +1,64 @@
+---
+import { getMapEmbedUrl } from '@utils/map';
+import { Node } from 'slate';
+import RichTextExpanding from './RichTextExpanding.astro';
+
+interface Props {
+  url?: unknown;
+  title?: unknown;
+  description?: Node[] | null;
+}
+
+const { title, description } = Astro.props;
+const url = getMapEmbedUrl(Astro.props.url);
+const mapTitle = typeof title === 'string' ? title.trim() : '';
+const descriptionNodes = description ?? [];
+const hasDescription = descriptionNodes.some((node) => Node.string(node).trim().length > 0);
+
+// Astro 5 skips attribute escaping for HTTP URLs containing ampersands.
+function escapeHttpAttribute(value: string): string {
+  if (!value.includes('&')) return value;
+  try {
+    const protocol = new URL(value).protocol;
+    if (protocol !== 'http:' && protocol !== 'https:') return value;
+  } catch {
+    return value;
+  }
+  return value.replace(/&/g, '&#38;').replace(/"/g, '&#34;');
+}
+---
+
+{
+  url ? (
+    <div class='map-embed'>
+      {mapTitle && <h2 class='font-bold text-[32px]'>{mapTitle}</h2>}
+      {hasDescription && <RichTextExpanding nodes={descriptionNodes} lines={2} />}
+      <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(mapTitle || 'Map')} loading='lazy' />
+      <a href={escapeHttpAttribute(url)} target='_blank' rel='noopener noreferrer'>
+        Open map in a new tab
+      </a>
+    </div>
+  ) : (
+    <p>Map unavailable</p>
+  )
+}
+
+<style>
+  .map-embed {
+    width: 100%;
+    min-width: 0;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+</style>

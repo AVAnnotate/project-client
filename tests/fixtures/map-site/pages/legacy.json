@@ -1,0 +1,13 @@
+{
+  "title": "Legacy",
+  "slug": "legacy",
+  "created_at": "",
+  "created_by": "",
+  "updated_at": "",
+  "updated_by": "",
+  "autogenerate": { "enabled": false, "type": "custom", "type_id": null },
+  "content": [
+    { "type": "paragraph", "children": [{ "text": "Legacy paragraph" }] },
+    { "type": "image", "url": "https://example.com/image.jpg", "size": "medium", "caption": "Legacy image", "children": [{ "text": "" }] }
+  ]
+}
