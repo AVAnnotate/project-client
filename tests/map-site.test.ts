@@ -35,6 +35,8 @@ test('builds maps and legacy blocks on custom pages', () => {
     assert.match(frames[2], /title="https:\/\/example\.com\/\?a=1&#38;b=&#34;quoted&#34;"/);
     assert.match(frames[3], /title="Map"/);
     assert.match(frames[4], /title="Map"/);
+    assert.equal((maps.match(/class="map-embed bg-gray-100 p-4"/g) || []).length, 5);
+    assert.match(maps, /class="map-embed bg-gray-100 p-4"[^>]*>[\s\S]*?<h2[^>]*>Project area<\/h2>[\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"[\s\S]*?Open map in a new tab/);
     assert.match(maps, /<h2[^>]*>Project area<\/h2>[\s\S]*?Explore [\s\S]*?<strong[^>]*>places &lt;safely&gt;<\/strong>[\s\S]*?<iframe[^>]*title="Project area"/);
     assert.match(maps, /<h2[^>]*>Column map<\/h2>[\s\S]*?<iframe[^>]*title="Column map"/);
     assert.match(maps, /<em[^>]*>Description only<\/em>[\s\S]*?<iframe[^>]*title="Map"/);

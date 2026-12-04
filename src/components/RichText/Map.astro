@@ -30,7 +30,7 @@ function escapeHttpAttribute(value: string): string {
 
 {
   url ? (
-    <div class='map-embed'>
+    <div class='map-embed bg-gray-100 p-4'>
       {mapTitle && <h2 class='font-bold text-[32px]'>{mapTitle}</h2>}
       {hasDescription && <RichTextExpanding nodes={descriptionNodes} lines={2} />}
       <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(mapTitle || 'Map')} loading='lazy' />
