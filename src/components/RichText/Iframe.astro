@@ -1,17 +1,23 @@
 ---
-import { getMapEmbedUrl } from '@utils/map';
+import { getIframeSize, getIframeUrl } from '@utils/iframe';
 import { Node } from 'slate';
 import RichTextExpanding from './RichTextExpanding.astro';
 
 interface Props {
   url?: unknown;
   title?: unknown;
+  embedTitle?: unknown;
   description?: Node[] | null;
+  height?: unknown;
+  aspectRatio?: unknown;
+  allowFullscreen?: unknown;
 }
 
-const { title, description } = Astro.props;
-const url = getMapEmbedUrl(Astro.props.url);
-const mapTitle = typeof title === 'string' ? title.trim() : '';
+const { title, embedTitle, description, height, aspectRatio, allowFullscreen } = Astro.props;
+const url = getIframeUrl(Astro.props.url);
+const visibleTitle = typeof embedTitle === 'string' ? embedTitle.trim() : '';
+const frameTitle = typeof title === 'string' && title.trim() ? title.trim() : 'Embedded content';
+const size = getIframeSize(height, aspectRatio);
 const descriptionNodes = description ?? [];
 const hasDescription = descriptionNodes.some((node) => Node.string(node).trim().length > 0);
 
@@ -30,10 +36,10 @@ function escapeHttpAttribute(value: string): string {
 
 {
   url ? (
-    <div class='map-embed bg-gray-100 p-4'>
-      {mapTitle && (
+    <div class='iframe-embed bg-gray-100 p-4'>
+      {visibleTitle && (
         <div class='bg-white p-4 mb-6'>
-          <h2 class='font-bold text-[32px]'>{mapTitle}</h2>
+          <h2 class='font-bold text-[32px]'>{visibleTitle}</h2>
         </div>
       )}
       {hasDescription && (
@@ -41,18 +47,24 @@ function escapeHttpAttribute(value: string): string {
           <RichTextExpanding nodes={descriptionNodes} lines={2} />
         </div>
       )}
-      <iframe src={escapeHttpAttribute(url)} title={escapeHttpAttribute(mapTitle || 'Map')} loading='lazy' />
+      <iframe
+        src={escapeHttpAttribute(url)}
+        title={escapeHttpAttribute(frameTitle)}
+        loading='lazy'
+        allowfullscreen={allowFullscreen === true}
+        style={{ height: size.height ? `${size.height}px` : 'auto', aspectRatio: size.aspectRatio }}
+      />
       <a href={escapeHttpAttribute(url)} target='_blank' rel='noopener noreferrer'>
-        Open map in a new tab
+        Open embedded content in a new tab
       </a>
     </div>
   ) : (
-    <p>Map unavailable</p>
+    <p>Embedded content unavailable</p>
   )
 }
 
 <style>
-  .map-embed {
+  .iframe-embed {
     width: 100%;
     min-width: 0;
   }
@@ -61,8 +73,6 @@ function escapeHttpAttribute(value: string): string {
     display: block;
     width: 100%;
     max-width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
     border: 0;
   }
 

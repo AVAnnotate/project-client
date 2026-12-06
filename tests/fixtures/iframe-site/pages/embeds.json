@@ -1,0 +1,27 @@
+{
+  "title": "Embeds",
+  "slug": "embeds",
+  "created_at": "",
+  "created_by": "",
+  "updated_at": "",
+  "updated_by": "",
+  "autogenerate": { "enabled": false, "type": "custom", "type_id": null },
+  "content": [
+    { "type": "iframe", "url": "https://www.openstreetmap.org/export/embed.html?bbox=-1%2C50%2C0%2C51&layer=mapnik#map=8/50/0", "title": "Map frame", "embedTitle": "Project area", "height": 400, "allowFullscreen": true, "description": [{ "type": "paragraph", "children": [{ "text": "Explore " }, { "text": "places <safely>", "bold": true }] }], "children": [{ "text": "" }] },
+    {
+      "type": "grid",
+      "layout": [1, 1],
+      "children": [
+        { "type": "column", "children": [{ "type": "iframe", "url": "https://example.com/video?first=1&second=2#part&copy;", "title": "Video frame", "embedTitle": "Column video", "aspectRatio": "16 / 9", "allowFullscreen": false, "children": [{ "text": "" }] }] },
+        { "type": "column", "children": [{ "type": "paragraph", "children": [{ "text": "Other column" }] }] }
+      ]
+    },
+    { "type": "iframe", "url": "https://audio.example/player?track=1&autoplay=0", "title": "https://example.com/?a=1&b=\"quoted\"", "embedTitle": "Audio", "height": 150, "aspectRatio": "4 / 3", "children": [{ "text": "" }] },
+    { "type": "iframe", "url": "https://example.com/description", "title": "", "description": [{ "type": "paragraph", "children": [{ "text": "Description only", "italic": true }, { "type": "link", "url": "https://example.com/details", "children": [{ "text": " details" }] }] }], "children": [{ "text": "" }] },
+    { "type": "iframe", "url": "https://example.com/invalid-size", "height": 2001, "aspectRatio": "16 / 9; color: red", "allowFullscreen": "true", "description": [{ "type": "paragraph", "children": [{ "text": "   " }] }], "children": [{ "text": "" }] },
+    { "type": "iframe", "url": "not a URL", "children": [{ "text": "" }] },
+    { "type": "iframe", "url": "http://example.com", "children": [{ "text": "" }] },
+    { "type": "iframe", "url": "<iframe src=\"https://example.com\"></iframe>", "children": [{ "text": "" }] },
+    { "type": "paragraph", "children": [{ "text": "Content after embeds" }] }
+  ]
+}

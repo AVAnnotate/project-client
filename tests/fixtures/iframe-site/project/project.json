@@ -1,9 +1,9 @@
 {
   "project": {
     "github_org": "example",
-    "title": "Map fixture",
+    "title": "Iframe fixture",
     "language": "en",
-    "slug": "map-fixture",
+    "slug": "iframe-fixture",
     "creator": "Example",
     "authors": "Example",
     "media_player": "avannotate",

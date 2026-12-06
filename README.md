@@ -53,18 +53,17 @@ All commands are run from the root of the project, from a terminal:
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 
-## Map embeds
+## Iframe embeds
 
-Custom pages render the admin client's Slate void block
-`{ "type": "map", "url": "...", "title": "...", "description": [{ "type": "paragraph", "children": [{ "text": "..." }] }], "children": [{ "text": "" }] }`.
-The title and Slate rich-text description are optional and appear above the
-map within a light-gray frame, with the title in a white panel. The title also
-labels the iframe; untitled maps use a generic label.
-The URL must be a supported HTTPS embed URL for OpenStreetMap, uMap
-(`umap.openstreetmap.fr`), Google Maps/My Maps, or ArcGIS Online. Invalid
-URLs render "Map unavailable". Provider parameters and
-fragments are retained, and the link below each map opens the validated embed
-URL in a new tab.
+Custom pages render the admin client's Slate `iframe` blocks, including maps
+and other embedded content. The optional `embedTitle` and rich-text
+`description` appear above the iframe in a light-gray frame, with the title in
+a white panel. The iframe's `title` supplies its accessible label.
 
-Run `npm test` to validate the allowlist and build an isolated fixture site
-with map, column, invalid-data, and legacy-page cases.
+An absolute HTTPS URL without credentials is required; invalid URLs render
+"Embedded content unavailable". Saved height, aspect ratio, and fullscreen
+settings are honored, and a link opens the embed in a new tab. Page authors can
+embed content from any HTTPS provider.
+
+Run `npm test` to validate iframe data and build an isolated fixture site with
+embed, column, invalid-data, and legacy-page cases.
