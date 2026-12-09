@@ -30,6 +30,9 @@ const {
 } = Astro.props;
 
 const fileObj = event.data.audiovisual_files[file];
+const hasAnnotations = annotationSets.some(
+  (set) => set.data.source_id === file && set.data.annotations.length > 0
+);
 const fileIndex = Object.keys(event.data.audiovisual_files).indexOf(file);
 const title =
   Object.keys(event.data.audiovisual_files).length === 1
@@ -62,7 +65,7 @@ const title =
         }
       </div>
       {
-        includes.includes('annotations') && (
+        includes.includes('annotations') && hasAnnotations && (
           <div class='bg-gray-100'>
             <ConditionalContainer condition={!isEmbed}>
               <AnnotationHeader
