@@ -1,5 +1,13 @@
 import { type CollectionEntry } from 'astro:content';
 
+export const hasAnnotationsForFile = (
+  annotationSets: CollectionEntry<'annotations'>[],
+  file: string
+) =>
+  annotationSets.some(
+    (set) => set.data.source_id === file && set.data.annotations.length > 0
+  );
+
 export const getCaptionSets = async (
   event: CollectionEntry<'events'>,
   file: string,

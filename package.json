@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "rm -rf ./dist && astro build -- --legacy-peer-deps",
+    "test": "node --import tsx --test tests/*.test.ts",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -30,6 +30,9 @@ const {
 } = Astro.props;
 
 const fileObj = event.data.audiovisual_files[file];
+const hasAnnotations = annotationSets.some(
+  (set) => set.data.source_id === file && set.data.annotations.length > 0
+);
 const fileIndex = Object.keys(event.data.audiovisual_files).indexOf(file);
 const title =
   Object.keys(event.data.audiovisual_files).length === 1
@@ -37,7 +40,11 @@ const title =
     : `${fileIndex + 1}. ${fileObj.label}`;
 ---
 
-<div class='av-file' data-file-id={file} data-player-id={playerId}>
+<div
+  class:list={['av-file', { 'pt-4': isEmbed }]}
+  data-file-id={file}
+  data-player-id={playerId}
+>
   <div class={`sticky top-0 z-10 ${!isEmbed ? 'shadow' : ''}`}>
     <div class='flex flex-col [&_p]:mb-0! z-20 bg-white'>
       <EventHeader {...Astro.props} />
@@ -62,7 +69,7 @@ const title =
         }
       </div>
       {
-        includes.includes('annotations') && (
+        includes.includes('annotations') && hasAnnotations && (
           <div class='bg-gray-100'>
             <ConditionalContainer condition={!isEmbed}>
               <AnnotationHeader
@@ -86,14 +93,19 @@ const title =
             playerId={playerId}
             type='Audio'
             file={file}
+            compactEmpty={isEmbed}
           />
         </ConditionalContainer>
       </div>
     )
   }
-  <ConditionalContainer condition={!!event.data.citation}>
-    <p class='py-3 mb-3'>{event.data.citation}</p>
-  </ConditionalContainer>
+  {
+    (!isEmbed || event.data.citation) && (
+      <ConditionalContainer condition={!!event.data.citation}>
+        <p class='py-3 mb-3'>{event.data.citation}</p>
+      </ConditionalContainer>
+    )
+  }
   <ConditionalContainer condition={!!event.data.rights_statement}>
     {
       event.data.rights_statement && (

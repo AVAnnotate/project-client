@@ -1,0 +1,82 @@
+---
+import { getIframeSize, getIframeUrl } from '@utils/iframe';
+import { Node } from 'slate';
+import RichTextExpanding from './RichTextExpanding.astro';
+
+interface Props {
+  url?: unknown;
+  title?: unknown;
+  embedTitle?: unknown;
+  description?: Node[] | null;
+  height?: unknown;
+  aspectRatio?: unknown;
+  allowFullscreen?: unknown;
+}
+
+const { title, embedTitle, description, height, aspectRatio, allowFullscreen } = Astro.props;
+const url = getIframeUrl(Astro.props.url);
+const visibleTitle = typeof embedTitle === 'string' ? embedTitle.trim() : '';
+const frameTitle = typeof title === 'string' && title.trim() ? title.trim() : 'Embedded content';
+const size = getIframeSize(height, aspectRatio);
+const descriptionNodes = description ?? [];
+const hasDescription = descriptionNodes.some((node) => Node.string(node).trim().length > 0);
+
+// Astro 5 skips attribute escaping for HTTP URLs containing ampersands.
+function escapeHttpAttribute(value: string): string {
+  if (!value.includes('&')) return value;
+  try {
+    const protocol = new URL(value).protocol;
+    if (protocol !== 'http:' && protocol !== 'https:') return value;
+  } catch {
+    return value;
+  }
+  return value.replace(/&/g, '&#38;').replace(/"/g, '&#34;');
+}
+---
+
+{
+  url ? (
+    <div class='iframe-embed bg-gray-100 p-4'>
+      {visibleTitle && (
+        <div class='bg-white p-4 mb-6'>
+          <h2 class='font-bold text-[32px]'>{visibleTitle}</h2>
+        </div>
+      )}
+      {hasDescription && (
+        <div class='mb-6'>
+          <RichTextExpanding nodes={descriptionNodes} lines={2} />
+        </div>
+      )}
+      <iframe
+        src={escapeHttpAttribute(url)}
+        title={escapeHttpAttribute(frameTitle)}
+        loading='lazy'
+        allowfullscreen={allowFullscreen === true}
+        style={{ height: size.height ? `${size.height}px` : 'auto', aspectRatio: size.aspectRatio }}
+      />
+      <a href={escapeHttpAttribute(url)} target='_blank' rel='noopener noreferrer'>
+        Open embedded content in a new tab
+      </a>
+    </div>
+  ) : (
+    <p>Embedded content unavailable</p>
+  )
+}
+
+<style>
+  .iframe-embed {
+    width: 100%;
+    min-width: 0;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+</style>

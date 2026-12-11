@@ -10,9 +10,11 @@ export interface Props {
   type: 'Audio' | 'Video';
   file: string;
   initialTag?: Tag;
+  compactEmpty?: boolean;
 }
 
-const { annotationSets, file, initialTag, playerId, type } = Astro.props;
+const { annotationSets, compactEmpty, file, initialTag, playerId, type } =
+  Astro.props;
 
 let sortedAnnotations = annotationSets
   .map((set) =>
@@ -42,7 +44,11 @@ if (initialTag) {
 ---
 
 <div
-  class=`overflow-y-visible w-full ${type === 'Audio' ? 'sticky top-[300px] py-2' : ''}`
+  class:list={[
+    'overflow-y-visible w-full',
+    type === 'Audio' && 'sticky top-[300px]',
+    type === 'Audio' && (!compactEmpty || sortedAnnotations.length > 0) && 'py-2',
+  ]}
 >
   <AnnotationNanostorePopulator
     annotations={sortedAnnotations}
