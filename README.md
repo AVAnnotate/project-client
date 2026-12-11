@@ -52,3 +52,18 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Iframe embeds
+
+Custom pages render the admin client's Slate `iframe` blocks, including maps
+and other embedded content. The optional `embedTitle` and rich-text
+`description` appear above the iframe in a light-gray frame, with the title in
+a white panel. The iframe's `title` supplies its accessible label.
+
+An absolute HTTPS URL without credentials is required; invalid URLs render
+"Embedded content unavailable". Saved height, aspect ratio, and fullscreen
+settings are honored, and a link opens the embed in a new tab. Page authors can
+embed content from any HTTPS provider.
+
+Run `npm test` to validate iframe data and build an isolated fixture site with
+embed, column, invalid-data, and legacy-page cases.
