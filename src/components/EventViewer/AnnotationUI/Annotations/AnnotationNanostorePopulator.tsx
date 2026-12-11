@@ -26,6 +26,17 @@ const AnnotationNanostorePopulator: React.FC<Props> = (props) => {
             .filter((ann) => ann.file === props.file)
             .map((ann) => ann.uuid),
         ],
+        annotationStarts: props.annotations.map((ann) => ({
+          start: Math.floor(ann.start_time),
+          end:
+            Math.floor(ann.end_time) > Math.floor(ann.start_time)
+              ? Math.floor(ann.end_time)
+              : undefined,
+          playerId: props.playerId,
+          uuid: ann.uuid,
+        })),
+        snapToAnnotations:
+          props.annotations.length > 0 && playerState.snapToAnnotations,
         avFileUuid: props.file,
       });
     }
